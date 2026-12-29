@@ -44,12 +44,14 @@
 <http://www.semanticweb.org/mythologies/geography/Europe>
   a skos:Concept, :Region ;
   skos:inScheme sch:GeographicWorld ;
+  skos:exactMatch wd:Q46 ;
   skos:prefLabel "Europe"@en, "Europe"@fr .
 
 <http://www.semanticweb.org/mythologies/geography/Athene>
   a skos:Concept, :City ;
   skos:inScheme sch:Greece ;
   skos:prefLabel "Athene"@en, "Athène"@fr ;
+  skos:exactMatch wd:Q844930 ;
   p:isLocatedIn geo:Greece .
 
 <http://www.semanticweb.org/mythologies/geography/Constantinople>
@@ -57,6 +59,7 @@
   skos:altLabel "Bizance"@en, "Istanbul"@en, "Bizance"@fr, "Istanbul"@fr ;
   skos:inScheme sch:GreekAsia, sch:RomanEmpire, sch:OttomanEmpire ;
   skos:prefLabel "Constantinople"@en, "Constantinople"@fr ;
+  skos:exactMatch wd:Q16869;
   p:isLocatedIn geo:Thrace .
 
 <http://www.semanticweb.org/mythologies/geography/Thrace>

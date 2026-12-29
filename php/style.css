@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #222;
+}
+
+.page {
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #dde3ea;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.card2 {
+    background: #F3C12B;
+    border: 1px solid #dde3ea;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+h2 {
+    margin-top: 28px;
+}
+
+p {
+    margin: 0 0 22px;
+    line-height: 1.6;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e7edf3;
+    text-align: left;
+}
+
+th {
+    background: #f0f4f8;
+    font-weight: 700;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 16px;
+    border-radius: 8px;
+    background: #f4f6f8;
+    border: 1px solid #dde3ea;
+    line-height: 1.5;
+}
+
+.message {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #eef6ff;
+    border: 1px solid #c8e1ff;
+}
+
+.error {
+    background: #fff1f1;
+    border-color: #ffc9c9;
+    color: #9f1d1d;
+}
+
+ul, #myUL {
+  list-style-type: none;
+}
+
+#myUL {
+  margin: 0;
+  padding: 0;
+}
+
+.caret {
+  cursor: pointer;
+  -webkit-user-select: none; /* Safari 3.1+ */
+  -moz-user-select: none; /* Firefox 2+ */
+  -ms-user-select: none; /* IE 10+ */
+  user-select: none;
+}
+
+.caret::before {
+  content: "\25B6";
+  color: #CD5C5C;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+
+.caret-down::before {
+  -ms-transform: rotate(90deg); /* IE 9 */
+  -webkit-transform: rotate(90deg); /* Safari */'
+  transform: rotate(90deg);  
+}
+
+.circle-list {
+   list-style-type: circle;
+   color: #FA8072;
+   margin-left: 18px;
+}
+
+.circle-bullets {
+         list-style-type: disc;
+         margin-left: 20px;
+      }
+
+.li_plain {
+   color: #848884;
+}
+      
+.nested {
+  display: none;
+}
+
+.active {
+  display: block;
+}

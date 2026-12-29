@@ -14,9 +14,6 @@
 @prefix te: <http://www.semanticweb.org/mythologies/temple/> .
 
 te:Dodone a skos:Concept, :Temple ;
-  dc11:creator "Marc Lieber"^^xsd:string ;
-  dc:modified "2021-01-03"^^dc:W3CDTF ;
-  ns0:dtstart "2020-12-15T00:00:00Z"^^xsd:dateTime ;
   skos:definition "Dodona was an ancient oracle located in the region of Epirus in northwestern Greece.The ruins are located in Dramisos, near Tsacharovista (Ewegen)" ;
   skos:inScheme sch:SacredPlace, sch:Greece, sch:Oracle ;
   skos:prefLabel "Dodone"@en, "Dodone"@fr ;
@@ -25,10 +22,7 @@ te:Dodone a skos:Concept, :Temple ;
   p:sacredPlant pl:OakTree .
 
 te:Delphi 
-  a skos:Concept, :Temple, :sacredPrecinct ;
-  dc11:creator "Marc Lieber"^^xsd:string ;
-  dc:modified "2021-01-03"^^dc:W3CDTF ;
-  ns0:dtstart "2020-12-15T00:00:00Z"^^xsd:dateTime ;
+  a skos:Concept, :Temple, :SacredPrecinct ;
   skos:definition "in ancient times was a sacred precinct that served as the seat of Pythia"^^xsd:string ;
   skos:inScheme sch:SacredPlace, sch:Greece, sch:Oracle ;
   skos:prefLabel "Delphi"@en, "Delphes"@fr ;

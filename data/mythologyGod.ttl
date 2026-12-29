@@ -218,12 +218,13 @@ gim:Hephaistos rdf:type owl:NamedIndividual ,skos:Concept, :OlympianGod, :Olympi
   skos:prefLabel "Hephaistos"@en, "Héphaistos"@fr ;
   skos:altLabel "Hephaistus"@en ;
   skos:exactMatch wd:Q44384;
-  p:hasGender :male ;     
+  p:hasGender :male ;  
+  p:hasFather gim:Zeus ;   
   p:hasMother <http://www.semanticweb.org/mythologies/greek/immortal/Hera> ;
   p:hasRomanCounterpart <http://www.semanticweb.org/mythologies/roman/immortal/Vulcan> ;
   p:livesIn geo:MountOlympus .
 
-gim:Hades a skos:Concept, :ChtonicDeity ;
+gim:Hades a skos:Concept, :ChtonicDeity  ;
   skos:definition "HAIDES (Hades) was the king of the underworld and god of the dead. He presided over funeral rites and defended the right of the dead to due burial. Haides was also the god of the hidden wealth of the earth, from the fertile soil with nourished the seed-grain, to the mined wealth of gold, silver and other metals."@en ;
   skos:inScheme sch:GreekMythCharacter ;
   skos:prefLabel "Hades"@en, "Hadès"@fr ;
@@ -247,9 +248,11 @@ gim:Hermes a skos:Concept, :OlympianGod, :Olympian ;
 
 gim:Thetis a skos:Concept, :Nereids;
   skos:definition "Nereid of Greek mythology";
-  skos:prefLabel "Thetis"@en, "Thetis"@fr ;
+  skos:prefLabel "Thetis"@en, "Thétis"@fr ;
   p:hasGender :female ;
   skos:inScheme sch:GreekMythCharacter ;
+  p:hasFather gim:Nereus ;
+  p:hasMother gim:Doris ;
   skos:exactMatch wd:Q184437 .
   
 gim:Persephone a skos:Concept, :ChtonicDeity ;
@@ -280,4 +283,12 @@ gim:Calypso a skos:Concept, :Oceanid ;
   p:unmarriedPartner mo:Odysseus ;
   skos:exactMatch wd:Q48961 .
 
+gim:Plouto a skos:Concept, :Oceanid ;
+  skos:definition "Oceanid of Greek mythology"@en ;
+  skos:inScheme sch:GreekMythCharacter ;
+  skos:prefLabel "Plouto"@en, "Plouto"@fr ;
+  p:hasGender :female ;
+  skos:exactMatch wd:Q662968  ;
+  p:hasFather gim:Oceanus ;
+  p:hasMother gim:Thetis .
   

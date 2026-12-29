@@ -53,7 +53,7 @@ an:Nessus a owl:NamedIndividual ,skos:Concept, :Centaur ;
   skos:exactMatch wd:Q466866;
   skos:definition "Centaur killed by Herakles"@en ;
   p:isRelatedTo gmo:Deianira;
-  p:KilledBy gmo:Herakles ;
+  p:killedBy gmo:Heracles ;
   p:hasGender :male ;
   
   skos:definition "mythological creature of a combination of a man and a horse".

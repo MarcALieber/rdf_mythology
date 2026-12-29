@@ -20,6 +20,7 @@ mo:Semele rdf:type owl:NamedIndividual , :NotableWoman, skos:Concept;
 
 mo:Heracles rdf:type owl:NamedIndividual, :semiGod, :Heroe, skos:Concept, :DeifiedMortal;
   skos:prefLabel "Heracles"@en ;
+  skos:altLabel "Herakles"@en ;
   skos:prefLabel "Hercule"@fr ;
   skos:altLabel "Héraclès"@fr ;
   skos:exactMatch wd:Q122248;
@@ -35,14 +36,14 @@ mo:Amphitryon  a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter 
   skos:inScheme sch:GreekMythCharacter, sch:LegendsOfHerakles ;
   skos:prefLabel "Amphitryon"@en, "Amphitryon"@fr ;
   p:hasGender :male ;
-  skos:definition "figure in Greek mythology, husband of Alcmene";
+  skos:definition "Husband of Alcmene";
   skos:exactMatch wd:Q206214 .
 
 mo:Alkmene a owl:NamedIndividual,skos:Concept, :NotableWoman ;
   skos:inScheme sch:GreekMythCharacter ,sch:LegendsOfHerakles ;
   p:hasGender :female ;
   skos:prefLabel "Alkmene"@en, "Alcmène"@fr ;
-  skos:definition "mother of Heracles";
+  skos:definition "Mother of Heracles"@en;
   p:isSpouseOf mo:Amphitryon ;
   skos:exactMatch wd:Q190543 ;
   p:unmarriedPartner gim:Zeus .
@@ -51,21 +52,32 @@ mo:Deianira a owl:NamedIndividual,skos:Concept, :NotableWoman ;
   skos:inScheme sch:GreekMythCharacter ,sch:LegendsOfHerakles ;
   p:hasGender :female ;
   skos:prefLabel "Deianira"@en, "Déjanire"@fr ;
-  skos:definition "wife of Heracles in Greek mythology";
+  skos:definition "Wife of Heracles in Greek mythology"@en;
   p:isSpouseOf mo:Heracles ;
   skos:exactMatch wd:Q272000 .
 
 mo:Achilles a owl:NamedIndividual, skos:Concept, :Heroe, :Warrior ;
-  skos:definition "was a hero of the Trojan War, the greatest of all the Greek warriors"@en ;
+  skos:definition "Hero of the Trojan War, the greatest of all the Greek warriors"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy ;
   skos:prefLabel "Achilles"@en, "Achille"@fr ;
   p:hasGender :male ;
   skos:exactMatch wd:Q41746 ;
+  p:isFriendOf mo:Patroclus;
+  p:killedBy mo:Paris ;
   p:hasFather mo:Peleus ;
   p:hasMother gim:Thetis .
+  
+mo:Patroclus a owl:NamedIndividual, skos:Concept, :Heroe, :Warrior ;
+  skos:definition "son of Menoetius in Greek mythology, a greek hero of the Trojan war"@en ;
+  skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy ;
+  skos:prefLabel "Patroclus"@en, "Patrocle"@fr ;
+  p:hasGender :male ;
+  skos:exactMatch wd:Q186271 ;
+  p:killedBy mo:Hector ;
+  p:isFriendOf mo:Achilles .
 
 mo:Odysseus a owl:NamedIndividual, skos:Concept, :Heroe, :Warrior ;
-  skos:definition "was a hero of the Trojan War, legendary Greek king of Ithaca"@en ;
+  skos:definition "Hero of the Trojan War, legendary Greek king of Ithaca"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Odyssey ;
   skos:prefLabel "Odysseus"@en, "Ulysse"@fr ;
   p:hasGender :male ;
@@ -74,14 +86,14 @@ mo:Odysseus a owl:NamedIndividual, skos:Concept, :Heroe, :Warrior ;
   p:hasMother mo:Anticlea .
   
 mo:Laertes a owl:NamedIndividual, skos:Concept, :King ;
-  skos:definition "legendary king of Ithaca"@en ;
+  skos:definition "Legendary king of Ithaca"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:Odyssey ;
   skos:prefLabel "Laertes"@en, "Laërte"@fr ;
   p:hasGender :male ;
   skos:exactMatch wd:Q748296 .
 
 mo:Anticlea a owl:NamedIndividual, skos:Concept;
-  skos:definition "mother of Odysseus"@en ;
+  skos:definition "Mother of Odysseus"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:Odyssey ;
   skos:prefLabel "Anticlea"@en, "Anticlée"@fr ;
   p:hasGender :female ;
@@ -97,8 +109,8 @@ mo:Penelope a owl:NamedIndividual, skos:Concept, :NotableWoman;
   skos:exactMatch wd:Q165769 .
   
 mo:Telemachus a owl:NamedIndividual, skos:Concept;
-  skos:definition "mythological son of Odysseus and Penelope"@en ;
-  skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Odyssey ;
+  skos:definition "Mythological son of Odysseus and Penelope"@en ;
+  skos:inScheme sch:GreekMythCharacter, sch:Odyssey ;
   skos:prefLabel "Telemachus"@en, "Télémaque"@fr ;
   p:hasGender :male ;
   skos:exactMatch wd:Q192482 ;
@@ -106,7 +118,7 @@ mo:Telemachus a owl:NamedIndividual, skos:Concept;
   p:hasMother mo:Penelope .
 
 mo:Briseis a owl:NamedIndividual, skos:Concept,:NotableWoman ;
-  skos:definition "daughter of Briseus in Greek mythology"@en ;
+  skos:definition "Daughter of Briseus in Greek mythology"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy ;
   skos:prefLabel "Briseis"@en, "Briséis"@fr ;
   p:hasGender :female ;
@@ -121,12 +133,22 @@ mo:Peleus a owl:NamedIndividual, skos:Concept, :Heroe ;
 
 mo:Theseus  a owl:NamedIndividual, skos:Concept, :Heroe, :King ;
   skos:inScheme sch:GreekMythCharacter ;
+  skos:definition "Legendary king of Athens, son of Aegeus and Aethra; famous for slaying the Minotaur"@en;
   p:hasGender :male ;
   skos:exactMatch wd:Q1320718 ;
+  p:hasFather mo:Aegeus ;
+  p:hasMother mo:Aethra ;
   skos:prefLabel "Theseus"@en, "Thésée"@fr .
+  
+mo:Aegeus a owl:NamedIndividual, skos:Concept, :King ;
+  skos:inScheme sch:GreekMythCharacter ;
+  skos:definition "mythical king of Athens"@en;
+  p:hasGender :male ;
+  skos:exactMatch wd:Q191725 ;
+  skos:prefLabel "Aegeus"@en, "Egée"@fr .
 
 mo:Hector a owl:NamedIndividual, skos:Concept, :Heroe, :Warrior ;
-  skos:definition "prince of Troy in Greek mythology";
+  skos:definition "Prince of Troy in Greek mythology"@en;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy ;
   p:hasGender :male ;
   skos:exactMatch wd:Q159666 ;
@@ -135,8 +157,17 @@ mo:Hector a owl:NamedIndividual, skos:Concept, :Heroe, :Warrior ;
   p:hasFather mo:Priam ;
   p:hasMother mo:Hecuba .
 
+mo:Astyanax a owl:NamedIndividual, skos:Concept ;
+  skos:definition "Son of Hector"@en;
+  skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy ;
+  p:hasGender :male ;
+  skos:exactMatch wd:Q334787 ;
+  skos:prefLabel "Astyanax"@en, "Astyanax"@fr;
+  p:hasFather mo:Hector ;
+  p:hasMother mo:Andromache .
+
 mo:Paris a owl:NamedIndividual, skos:Concept, :Heroe, :Warrior ;
-  skos:definition "mythological son of Priam, king of Troy,see also Judgement of Paris";
+  skos:definition "Mythological son of Priam, king of Troy,see also Judgement of Paris"@en;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy ;
   p:hasGender :male ;
   skos:exactMatch wd:Q167646 ;
@@ -147,7 +178,7 @@ mo:Paris a owl:NamedIndividual, skos:Concept, :Heroe, :Warrior ;
   p:hasMother mo:Hecuba .
 
 mo:Priam a owl:NamedIndividual, skos:Concept, :King;
-  skos:definition "mythological king of Troy";
+  skos:definition "Mythological king of Troy"@en;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy ;
   p:hasGender :male ;
   skos:exactMatch wd:Q170473 ;
@@ -156,25 +187,66 @@ mo:Priam a owl:NamedIndividual, skos:Concept, :King;
   p:hasMother mo:Leucippe .
 
 mo:Hecuba a owl:NamedIndividual, skos:Concept, :NotableWoman;
-  skos:definition "spouse of king Priam";
+  skos:definition "Spouse of king Priam"@en;
   skos:inScheme sch:GreekMythCharacter , sch:LegendOfTroy ;
   p:hasGender :female ;
   skos:exactMatch wd:Q193433 ;
   p:isSpouseOf mo:Priam ;
   skos:prefLabel "Hecuba"@en, "Hécube"@fr .
+  
+mo:Andromache a owl:NamedIndividual, skos:Concept, :NotableWoman;
+  skos:definition "Spouse of Hector"@en;
+  skos:inScheme sch:GreekMythCharacter , sch:LegendOfTroy ;
+  p:hasGender :female ;
+  skos:exactMatch wd:Q19376 ;
+  p:isSpouseOf mo:Hector ;
+  p:isSpouseOf mo:Neoptolemus;
+  skos:prefLabel "Andromache"@en, "Andromaque"@fr .
+
+mo:Cassandra a owl:NamedIndividual, skos:Concept, :NotableWoman;
+  skos:definition "A Trojan priestess dedicated to the god Apollo and fated by him to utter true prophecies, but never to be believed"@en;
+  skos:inScheme sch:GreekMythCharacter , sch:LegendOfTroy, sch:Atreides ;
+  p:hasGender :female ;
+  skos:exactMatch wd:Q170779 ;
+  p:hasFather mo:Priam ;
+  p:hasMother mo:Hecuba ;
+  p:unmarriedPartner mo:Agamemnon ;
+  p:killedBy mo:Clytemnestra ;
+  skos:prefLabel "Cassandra"@en, "Cassandre"@fr .
 
 mo:Agamemnon a owl:NamedIndividual, skos:Concept, :King, :mythologicalGreekCharacter, :Warrior;
-  skos:definition "son of Atreus in Greek mythology"@en ;
+  skos:definition "Son of Atreus in Greek mythology"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Atreides ;
   skos:prefLabel "Agamemnon"@en, "Agamemnon"@fr ;
   p:hasGender :male ;
   skos:exactMatch wd:Q128176 ;
   p:hasFather mo:Atreus ;
   p:hasMother mo:Aerope .
-  
-mo:Clytemnestra a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter,:NotableWoman ;
-  skos:definition "daughter of Tyndareus in Greek mythology"@en ;
+
+mo:Neoptolemus a owl:NamedIndividual, skos:Concept, :King, :mythologicalGreekCharacter, :Warrior;
+  skos:definition "Son of Achilles"@en ;
+  skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy ;
+  skos:prefLabel "Neoptolemus"@en, "Néoptolème"@fr ;
+  skos:altLabel "Pyrrhus"@en, "Pyrrhus"@fr ;
+  p:killedBy mo:Orestes ;
+  p:hasGender :male ;
+  skos:exactMatch wd:Q322639 ;
+  p:hasFather mo:Achilles ;
+  p:hasMother mo:Deidamia .
+
+mo:Hermione a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter,:NotableWoman ;
+  skos:definition "Daughter of Menelaus"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Atreides ;
+  skos:prefLabel "Hermione"@en, "Hermione"@fr ;
+  p:hasGender :female ;
+  skos:exactMatch wd:Q658523 ;
+  p:isSpouseOf mo:Neoptolemus ;
+  p:hasFather mo:Menelaus ;
+  p:hasMother mo:Helen .
+   
+mo:Clytemnestra a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter,:NotableWoman ;
+  skos:definition "Daughter of Tyndareus in Greek mythology"@en ;
+  skos:inScheme sch:GreekMythCharacter, sch:Atreides ;
   skos:prefLabel "Clytemnestra"@en, "Clytemnestre"@fr ;
   p:hasGender :female ;
   skos:exactMatch wd:Q131157 ;
@@ -182,9 +254,16 @@ mo:Clytemnestra a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter
   p:hasFather mo:Tyndareus ;
   p:hasMother mo:Leda ;
   p:unmarriedPartner mo:Aegisthus . 
-  
+
+mo:Tyndareus a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter;
+  skos:definition "Husband of Leda"@en ;
+  skos:inScheme sch:GreekMythCharacter, sch:Atreides ;
+  skos:prefLabel "Tyndareus"@en, "Tyndare"@fr ;
+  p:hasGender :male ;
+  skos:exactMatch wd:Q192946 .
+
 mo:Iphigenia a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter,:NotableWoman ;
-  skos:definition "daughter of Agamemnon in Greek mythology"@en ;
+  skos:definition "Daughter of Agamemnon in Greek mythology"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Atreides ;
   skos:prefLabel "Iphigenia"@en, "Iphigénie"@fr ;
   p:hasGender :female ;
@@ -193,24 +272,26 @@ mo:Iphigenia a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter,:N
   p:hasMother mo:Clytemnestra .
 
 mo:Orestes a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter;
-  skos:definition "son of Agamemnon in Greek mythology"@en ;
-  skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Atreides ;
+  skos:definition "Son of Agamemnon in Greek mythology"@en ;
+  skos:inScheme sch:GreekMythCharacter, sch:Atreides ;
   skos:prefLabel "Orestes"@en, "Oreste"@fr ;
   p:hasGender :male ;
   skos:exactMatch wd:Q192407 ;
+  p:isFriendOf mo:Pylades;
   p:hasFather mo:Agamemnon ;
   p:hasMother mo:Clytemnestra .
 
 mo:Pylades a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter;
-  skos:definition "mythical friend of Orestes"@en ;
-  skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Atreides ;
+  skos:definition "Mythical friend of Orestes"@en ;
+  skos:inScheme sch:GreekMythCharacter, sch:Atreides ;
   skos:prefLabel "Pylades"@en, "Pylade"@fr ;
+  p:isFriendOf mo:Orestes;
   p:hasGender :male ;
   skos:exactMatch wd:Q494886 .
     
 mo:Elektra a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter,:NotableWoman ;
-  skos:definition "daughter of Agamemnon in Greek mythology"@en ;
-  skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Atreides ;
+  skos:definition "Daughter of Agamemnon in Greek mythology"@en ;
+  skos:inScheme sch:GreekMythCharacter, sch:Atreides ;
   skos:prefLabel "Elektra"@en, "Electre"@fr ;
   p:hasGender :female ;
   skos:exactMatch wd:Q131651 ;
@@ -219,7 +300,7 @@ mo:Elektra a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter,:Not
   p:hasMother mo:Clytemnestra .
 
 mo:Menelaus a owl:NamedIndividual, skos:Concept, :King, :mythologicalGreekCharacter, :Warrior;
-  skos:definition "mythical king of Sparta, husband of Helen of Troy"@en ;
+  skos:definition "Mythical king of Sparta, husband of Helen of Troy"@en ;
   skos:inScheme sch:GreekMythCharacter, sch:LegendOfTroy, sch:Atreides ;
   skos:prefLabel "Menelaus"@en, "Ménélas"@fr ;
   p:hasGender :male ;
@@ -245,7 +326,7 @@ mo:Europa a owl:NamedIndividual, skos:Concept, :NotableWoman ,:mythologicalGreek
   p:unmarriedPartner gim:Zeus . 
 
 mo:Helen a owl:NamedIndividual, skos:Concept, :NotableWoman ,:mythologicalGreekCharacter;
-  skos:definition "daughter of Zeus in Greek mythology"@en ;
+  skos:definition "Daughter of Zeus in Greek mythology"@en ;
   skos:inScheme sch:GreekMythCharacter , sch:LegendOfTroy;
   skos:prefLabel "Helen of Troy"@en, "Hélène"@fr ;
   p:hasGender :female ;
@@ -254,9 +335,32 @@ mo:Helen a owl:NamedIndividual, skos:Concept, :NotableWoman ,:mythologicalGreekC
   p:hasFather gim:Zeus ;
   p:hasMother mo:Leda ;
   p:unmarriedPartner mo:Paris .
+  
+mo:Castor a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter;
+  skos:definition "Heavenly Twins, brother of Pollux, known together as the Dioscuri or Dioskouroi Dioscures.Their mother was Leda, but they had different fathers; Castor was the mortal son of Tyndareus, the king of Sparta, while Pollux was the divine son of Zeus, who seduced Leda in the guise of a swan"@en ;
+  skos:definition "Jumeaux divins, Dioscures"@fr ;
+  skos:inScheme sch:GreekMythCharacter , sch:LegendOfTroy;
+  skos:prefLabel "Castor"@en, "Castor"@fr ;
+  p:hasGender :male ;
+  skos:exactMatch wd:Q11294144 ;
+  skos:exactMatch "https://en.wikipedia.org/wiki/Castor_and_Pollux" ;
+  p:hasFather mo:Tyndareus ;
+  p:hasMother mo:Leda  .
+
+mo:Pollux a owl:NamedIndividual, skos:Concept, :mythologicalGreekCharacter;
+  skos:definition "Heavenly Twins, brother of Castor, known together as the Dioscuri or Dioskouroi Dioscures.Their mother was Leda, but they had different fathers; Castor was the mortal son of Tyndareus, the king of Sparta, while Pollux was the divine son of Zeus, who seduced Leda in the guise of a swan"@en ;
+  skos:definition "Jumeaux divins, Dioscures"@fr ;
+  skos:inScheme sch:GreekMythCharacter , sch:LegendOfTroy;
+  skos:prefLabel "Pollux"@en, "Pollux"@fr ;
+  p:hasGender :male ;
+  skos:exactMatch wd:Q12046224 ;
+  skos:exactMatch "https://en.wikipedia.org/wiki/Castor_and_Pollux" ;
+  p:hasFather gim:Zeus ;
+  p:hasFosterFather mo:Tyndareus ;
+  p:hasMother mo:Leda  .
 
 mo:Leda a owl:NamedIndividual, skos:Concept, :NotableWoman ,:mythologicalGreekCharacter;
-  skos:definition "daughter of Thestius in Greek mythology"@en ;
+  skos:definition "Queen of Sparta, the wife of King Tyndareus, who was seduced by Zeus in the guise of the swan.She laid an egg from which were hatched the Dioskouroi (Dioscuri) twins,"@en ;
   skos:inScheme sch:GreekMythCharacter ;
   skos:prefLabel "Leda"@en, "Léda"@fr ;
   p:hasGender :female ;
@@ -310,22 +414,22 @@ mo:Pelops a owl:NamedIndividual, skos:Concept, :King, :mythologicalGreekCharacte
   p:hasMother mo:Klytia .
   
 mo:Tantalus a owl:NamedIndividual, skos:Concept, :King, :mythologicalGreekCharacter;
-  skos:definition "son of Zeus in Greek mythology"@en ;
+  skos:definition "A Lydian king who was favoured by the gods and invited to dine at their table. But after he stole ambrosia and nectar, he was condemned to spend eternity tortured in the Dungeons of the Damned"@en;
   skos:inScheme sch:GreekMythCharacter, sch:Atreides ;
   skos:prefLabel "Tantalus"@en, "Tantale"@fr ;
   p:hasGender :male ;
   skos:exactMatch wd:Q182101 ;
   p:hasFather gim:Zeus ;
-  p:hasMother gim:Plouto .
+  p:hasMother mo:Pluto .
 
-gim:Plouto a owl:NamedIndividual, skos:Concept, :Oceanid, :mythologicalGreekCharacter;
-  skos:definition "Oceanid of Greek mythology"@en ;
+mo:Pluto a owl:NamedIndividual, skos:Concept, :Oceanid, :mythologicalGreekCharacter;
+  skos:definition "mythological Greek character!, mother of Tantalus"@en ;
   skos:inScheme sch:GreekMythCharacter ;
-  skos:prefLabel "Plouto"@en, "Plouto"@fr ;
+  skos:prefLabel "Pluto"@en, "Ploutô"@fr ;
   p:hasGender :female ;
-  skos:exactMatch wd:Q662968  ;
-  p:hasFather gim:Oceanus ;
-  p:hasMother gim:Tethys .
+  skos:exactMatch wd:Q2099776  ;
+  p:hasFather gim:Zeus ;
+  p:hasMother mo:Himas .
 
 mo:Hippodamia a owl:NamedIndividual, skos:Concept,:mythologicalGreekCharacter;
   skos:definition "Greek mythical character, daughter of Oenomaus and wife of Pelops"@en ;
@@ -338,7 +442,7 @@ mo:Jason a owl:NamedIndividual, skos:Concept, :Heroe, :King ;
   skos:inScheme sch:GreekMythCharacter, sch:Argonauts ;
   skos:prefLabel "Jason"@en, "Jason"@fr ;
   p:hasGender :male ;
-  skos:definition "Greek mythological hero, son of Aeson, quest for the Golden Fleece";
+  skos:definition "Greek mythological hero, son of Aeson, quest for the Golden Fleece"@en;
   skos:exactMatch wd:Q176758 .
   
 mo:Medea a owl:NamedIndividual, skos:Concept,:NotableWoman ;
@@ -346,7 +450,7 @@ mo:Medea a owl:NamedIndividual, skos:Concept,:NotableWoman ;
   skos:prefLabel "Medea"@en, "Médée"@fr ;
   p:hasGender :female ;
   p:isSpouseOf mo:Jason ;
-  skos:definition "Daughter of King Aeëtes of Colchis in Greek mythology";
+  skos:definition "Daughter of King Aeëtes of Colchis in Greek mythology"@en;
   skos:exactMatch wd:Q174278 .
   
 mo:Oedipus a owl:NamedIndividual, skos:Concept, :Heroe, :King ;
@@ -355,17 +459,17 @@ mo:Oedipus a owl:NamedIndividual, skos:Concept, :Heroe, :King ;
   p:hasGender :male ;
   p:hasFather mo:Laius ;
   p:hasMother mo:Jocasta ;
-  skos:definition "mythical Greek king of Thebes";
+  skos:definition "Mythical Greek king of Thebes"@en;
   skos:exactMatch wd:Q130890 .
 
 mo:Jocasta a owl:NamedIndividual, skos:Concept, :NotableWoman ;
   skos:inScheme sch:GreekMythCharacter, sch:mythologyOfThebes;
   skos:prefLabel "Jocasta"@en, "Jocaste"@fr ;
   p:hasGender :female ;
-  p:isSpouseOf mo:laius ;
+  p:isSpouseOf mo:Laius ;
   p:isSpouseOf mo:Oedipus ;
   p:hasFather mo:Menoeceus ;
-  skos:definition "mythological queen of Thebes";
+  skos:definition "Mythological queen of Thebes"@en;
   skos:exactMatch wd:Q131445 .
 
 mo:Antigone a owl:NamedIndividual, skos:Concept, :NotableWoman ;
@@ -374,7 +478,7 @@ mo:Antigone a owl:NamedIndividual, skos:Concept, :NotableWoman ;
   p:hasGender :female ;
   p:hasFather mo:Oedipus ;
   p:hasMother mo:Jocasta ;
-  skos:definition "mythical daughter of Oedipus and Jocasta";
+  skos:definition "Mythical daughter of Oedipus and Jocasta"@en;
   skos:exactMatch wd:Q131351 .
 
 mo:Ismene a owl:NamedIndividual, skos:Concept, :NotableWoman ;
@@ -383,7 +487,7 @@ mo:Ismene a owl:NamedIndividual, skos:Concept, :NotableWoman ;
   p:hasGender :female ;
   p:hasFather mo:Oedipus ;
   p:hasMother mo:Jocasta ;
-  skos:definition "mythical daughter of Oedipus and Jocasta";
+  skos:definition "Mythical daughter of Oedipus and Jocasta"@en;
   skos:exactMatch wd:Q753902 .
 
 mo:Eteocles a owl:NamedIndividual, skos:Concept, :King ;
@@ -392,7 +496,7 @@ mo:Eteocles a owl:NamedIndividual, skos:Concept, :King ;
   p:hasGender :male ;
   p:hasFather mo:Oedipus ;
   p:hasMother mo:Jocasta ;
-  skos:definition "mythological king of Thebes";
+  skos:definition "Mythological king of Thebes"@en;
   skos:exactMatch wd:Q506550 .
 
 mo:Polynices a owl:NamedIndividual, skos:Concept ;
@@ -401,7 +505,7 @@ mo:Polynices a owl:NamedIndividual, skos:Concept ;
   p:hasGender :male ;
   p:hasFather mo:Oedipus ;
   p:hasMother mo:Jocasta ;
-  skos:definition "mythological prince of Thebes";
+  skos:definition "Mythological prince of Thebes"@en;
   skos:exactMatch wd:Q334817 .
 
 mo:Creon a owl:NamedIndividual, skos:Concept, :King ;
@@ -409,7 +513,7 @@ mo:Creon a owl:NamedIndividual, skos:Concept, :King ;
   skos:prefLabel "Creon"@en, "Créon"@fr ;
   p:hasGender :male ;
   p:hasFather mo:Menoeceus ;
-  skos:definition "king of Thebes in Greek mythology";
+  skos:definition "King of Thebes in Greek mythology"@en;
   skos:exactMatch wd:Q732066 .
 
 mo:Menoeceus a owl:NamedIndividual, skos:Concept ;
@@ -417,14 +521,14 @@ mo:Menoeceus a owl:NamedIndividual, skos:Concept ;
   skos:prefLabel "Menoeceus"@en, "Ménécée"@fr ;
   p:hasGender :male ;
   p:hasFather mo:Menoeceus ;
-  skos:definition "mythical character, father of Creon";
+  skos:definition "mythical character, father of Creon"@en;
   skos:exactMatch wd:Q1178176 .
   
 mo:Laius a owl:NamedIndividual, skos:Concept, :King ;
   skos:inScheme sch:GreekMythCharacter, sch:mythologyOfThebes;
   skos:prefLabel "Laius"@en, "Laïos"@fr ;
   p:hasGender :male ;
-  skos:definition "mythological king of Thebes, father of Oedipus";
+  skos:definition "mythological king of Thebes, father of Oedipus"@en;
   skos:exactMatch wd:Q463898 .
 
 mo:Minos a owl:NamedIndividual, skos:Concept, :King ;
@@ -433,7 +537,7 @@ mo:Minos a owl:NamedIndividual, skos:Concept, :King ;
   p:hasGender :male ;
   p:hasFather gim:Zeus ;
   p:hasMother mo:Europa ;
-  skos:definition "Greek mythology character, son of Zeus and Europa, king of Crete";
+  skos:definition "Greek mythology character, son of Zeus and Europa, king of Crete"@en;
   skos:exactMatch wd:Q23168 .
   
 mo:Rhadamanthus a owl:NamedIndividual, skos:Concept, :King ;
@@ -442,7 +546,7 @@ mo:Rhadamanthus a owl:NamedIndividual, skos:Concept, :King ;
   p:hasGender :male ;
   p:hasFather gim:Zeus ;
   p:hasMother mo:Europa ;
-  skos:definition "Greek mythology character, son of Zeus and Europa";
+  skos:definition "Greek mythology character, son of Zeus and Europa"@en;
   skos:exactMatch wd:Q193609 .
   
 mo:Pasiphaë a owl:NamedIndividual, skos:Concept, :NotableWoman ;
@@ -453,7 +557,18 @@ mo:Pasiphaë a owl:NamedIndividual, skos:Concept, :NotableWoman ;
   p:hasFather gim:Helios ;
   p:hasMother mo:Perse ;
   p:unmarriedPartner an:Bull ;
-  skos:definition "daughter of Perse and Helios, the Sun in Greek mythology, queen of Crete";
+  skos:definition "Daughter of Perse and Helios, the Sun in Greek mythology, queen of Crete"@en;
   skos:exactMatch wd:Q203236 .
+
+mo:Sisyphus a owl:NamedIndividual, skos:Concept,:InmateOfTartares ,:King ;
+  skos:inScheme sch:GreekMythCharacter;
+  skos:prefLabel "Sisyphus"@en, "Sisyphe"@fr ;
+  p:hasGender :male ;
+  p:hasFather mo:Aiolos ;
+  p:hasMother mo:Enarete ;
+  skos:definition "A Corinthian king who tried to cheat death, first by escaping from the Underworld, and then by capturing the spirit of Death himself"@en;
+  skos:exactMatch wd:Q102561 .
+  
+
 
   

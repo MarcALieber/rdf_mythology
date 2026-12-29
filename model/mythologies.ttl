@@ -24,7 +24,7 @@
 <http://www.semanticweb.org/ontologies/mythologie> rdf:type owl:Ontology ;
                                                     owl:imports <http://www.w3.org/2004/02/skos/core> ;
                                                     rdfs:comment "Mythologie grecque et romaine"@fr ;
-                                                    owl:versionInfo 2.01 ;
+                                                    owl:versionInfo 2.02 ;
                                                     skos:changeNote "23-01-2026 version 2.01 Draft; work in progress" .
 
 #################################################################
@@ -52,11 +52,15 @@ p:event rdf:type owl:ObjectProperty .
 p:hasChild rdf:type owl:ObjectProperty ;
            rdfs:subPropertyOf p:isRelatedTo ;
            owl:inverseOf p:isChildOf ;
+           rdfs:domain :HumanNonhumanBeing ;
+           rdfs:range :HumanNonhumanBeing ;
            rdfs:label "has child" .
 
 
 ###  http://www.semanticweb.org/mythologies/property#hasCounterpart
 p:hasCounterpart rdf:type owl:ObjectProperty ;
+                 rdfs:domain :HumanNonhumanBeing ;
+                 rdfs:range :HumanNonhumanBeing ;
                  skos:example "" .
 
 
@@ -64,12 +68,16 @@ p:hasCounterpart rdf:type owl:ObjectProperty ;
 p:hasFather rdf:type owl:ObjectProperty ;
             rdfs:subPropertyOf p:hasParent ;
             owl:inverseOf p:isFatherOf ;
+            rdfs:domain :HumanNonhumanBeing ;
+            rdfs:range :HumanNonhumanBeing ;
             rdfs:label "has father" .
 
 
 ###  http://www.semanticweb.org/mythologies/property#hasFosterFather
 p:hasFosterFather rdf:type owl:ObjectProperty ;
                   rdfs:subPropertyOf p:hasParent ;
+                  rdfs:domain :HumanNonhumanBeing ;
+                  rdfs:range :HumanNonhumanBeing ;
                   skos:prefLabel "a pour père adoptif"@fr ,
                                  "has Foster Father"@en .
 
@@ -84,6 +92,8 @@ p:hasGender rdf:type owl:ObjectProperty ;
 p:hasGreekCounterpart rdf:type owl:ObjectProperty ;
                       rdfs:subPropertyOf p:hasCounterpart ;
                       owl:inverseOf p:hasRomanCounterpart ;
+                      rdfs:domain :HumanNonhumanBeing ;
+                      rdfs:range :HumanNonhumanBeing ;
                       skos:example "Cybele (Phrygian religion): the Greeks identified her with their own mother of the gods--the Titaness Rhea." .
 
 
@@ -91,18 +101,24 @@ p:hasGreekCounterpart rdf:type owl:ObjectProperty ;
 p:hasMother rdf:type owl:ObjectProperty ;
             rdfs:subPropertyOf p:hasParent ;
             owl:inverseOf p:isMotherOf ;
+            rdfs:domain :HumanNonhumanBeing ;
+            rdfs:range :HumanNonhumanBeing ;
             rdfs:label "has mother" .
 
 
 ###  http://www.semanticweb.org/mythologies/property#hasParent
 p:hasParent rdf:type owl:ObjectProperty ;
             rdfs:subPropertyOf :hasAncestor ;
+            rdfs:domain :HumanNonhumanBeing ;
+            rdfs:range :HumanNonhumanBeing ;
             rdfs:label "has parent" .
 
 
 ###  http://www.semanticweb.org/mythologies/property#hasRomanCounterpart
 p:hasRomanCounterpart rdf:type owl:ObjectProperty ;
-                      rdfs:subPropertyOf p:hasCounterpart .
+                      rdfs:subPropertyOf p:hasCounterpart ;
+                      rdfs:domain :HumanNonhumanBeing ;
+                      rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#hasSourceIdentifier
@@ -133,22 +149,30 @@ p:isAlsoCalled rdf:type owl:ObjectProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#isBrotherOf
 p:isBrotherOf rdf:type owl:ObjectProperty ;
-              rdfs:subPropertyOf p:isSibling .
+              rdfs:subPropertyOf p:isSibling ;
+              rdfs:domain :HumanNonhumanBeing ;
+              rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isChildOf
 p:isChildOf rdf:type owl:ObjectProperty ;
-            rdfs:subPropertyOf p:isRelatedTo .
+            rdfs:subPropertyOf p:isRelatedTo ;
+            rdfs:domain :HumanNonhumanBeing ;
+            rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isDaughterOf
 p:isDaughterOf rdf:type owl:ObjectProperty ;
-               rdfs:subPropertyOf p:isChildOf .
+               rdfs:subPropertyOf p:isChildOf ;
+               rdfs:domain :HumanNonhumanBeing ;
+               rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isFatherOf
 p:isFatherOf rdf:type owl:ObjectProperty ;
-             rdfs:subPropertyOf p:hasChild .
+             rdfs:subPropertyOf p:hasChild ;
+             rdfs:domain :HumanNonhumanBeing ;
+             rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isFriendOf
@@ -180,7 +204,8 @@ p:isHusbandOf rdf:type owl:ObjectProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#isKingOf
 p:isKingOf rdf:type owl:ObjectProperty ;
-           rdfs:domain :Mortals .
+           rdfs:domain :Mortals ;
+           rdfs:range :Mortals .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isLocatedIn
@@ -202,7 +227,9 @@ p:isLoverOf rdf:type owl:ObjectProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#isMotherOf
 p:isMotherOf rdf:type owl:ObjectProperty ;
-             rdfs:subPropertyOf p:hasChild .
+             rdfs:subPropertyOf p:hasChild ;
+             rdfs:domain :HumanNonhumanBeing ;
+             rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isPartnerOf
@@ -222,17 +249,23 @@ p:isRelatedTo rdf:type owl:ObjectProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#isSibling
 p:isSibling rdf:type owl:ObjectProperty ;
-            rdfs:subPropertyOf p:isRelatedTo .
+            rdfs:subPropertyOf p:isRelatedTo ;
+            rdfs:domain :HumanNonhumanBeing ;
+            rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isSisterOf
 p:isSisterOf rdf:type owl:ObjectProperty ;
-             rdfs:subPropertyOf p:isSibling .
+             rdfs:subPropertyOf p:isSibling ;
+             rdfs:domain :HumanNonhumanBeing ;
+             rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isSonOf
 p:isSonOf rdf:type owl:ObjectProperty ;
-          rdfs:subPropertyOf p:isChildOf .
+          rdfs:subPropertyOf p:isChildOf ;
+          rdfs:domain :HumanNonhumanBeing ;
+          rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isSpouseOf
@@ -251,12 +284,16 @@ p:isTempleOf rdf:type owl:ObjectProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#isTwinBrotherOf
 p:isTwinBrotherOf rdf:type owl:ObjectProperty ;
-                  rdfs:subPropertyOf p:isBrotherOf .
+                  rdfs:subPropertyOf p:isBrotherOf ;
+                  rdfs:domain :HumanNonhumanBeing ;
+                  rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#isTwinSisterOf
 p:isTwinSisterOf rdf:type owl:ObjectProperty ;
-                 rdfs:subPropertyOf p:isSisterOf .
+                 rdfs:subPropertyOf p:isSisterOf ;
+                 rdfs:domain :HumanNonhumanBeing ;
+                 rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#killedBy
@@ -292,7 +329,9 @@ p:sacredPlant rdf:type owl:ObjectProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#transformedInto
 p:transformedInto rdf:type owl:ObjectProperty ;
-                  rdfs:subPropertyOf p:event .
+                  rdfs:subPropertyOf p:event ;
+                  rdfs:domain :HumanNonhumanBeing ;
+                  rdfs:range :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/mythologies/property#unmarriedPartner
@@ -396,7 +435,8 @@ p:thumbnail rdf:type owl:DatatypeProperty ;
 ###  http://www.semanticweb.org/mythologies/scheme/AncienEgypt
 sch:AncienEgypt rdf:type owl:Class ;
                 rdfs:subClassOf sch:EgyptianWorld ;
-                skos:example "Thebes, Akhenaton" .
+                skos:example "Thebes, Akhenaton" ;
+                skos:prefLabel "Ancient Egypt"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/Argonauts
@@ -411,57 +451,66 @@ sch:Argonauts rdf:type owl:Class ;
 ###  http://www.semanticweb.org/mythologies/scheme/Atreides
 sch:Atreides rdf:type owl:Class ;
              rdfs:subClassOf sch:GreekMythology ;
-             rdfs:label "Atreides"@en ;
              rdfs:seeAlso <https://www.wikidata.org/wiki/Q1932775> ;
              skos:definition "Atrides"@fr ,
-                             "mythical descendants of Atreus" .
+                             "mythical descendants of Atreus" ;
+             skos:prefLabel "Atreides"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/ChristianMythology
 sch:ChristianMythology rdf:type owl:Class ;
-                       rdfs:subClassOf sch:mythology .
+                       rdfs:subClassOf sch:mythology ;
+                       skos:prefLabel "Christian Mythology"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/EgyptianMythCharacter
 sch:EgyptianMythCharacter rdf:type owl:Class ;
-                          rdfs:subClassOf sch:MythCharacter .
+                          rdfs:subClassOf sch:MythCharacter ;
+                          skos:prefLabel "Egyptian Myth Character"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/EgyptianMythology
 sch:EgyptianMythology rdf:type owl:Class ;
-                      rdfs:subClassOf sch:mythology .
+                      rdfs:subClassOf sch:mythology ;
+                      skos:prefLabel "Egyptian Mythology"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/EgyptianWorld
 sch:EgyptianWorld rdf:type owl:Class ;
-                  rdfs:subClassOf sch:GeographicWorld .
+                  rdfs:subClassOf sch:GeographicWorld ;
+                  skos:prefLabel "Egyptian World"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/EtrusqueWorld
 sch:EtrusqueWorld rdf:type owl:Class ;
-                  rdfs:subClassOf sch:GeographicWorld .
+                  rdfs:subClassOf sch:GeographicWorld ;
+                  skos:prefLabel "Etrusque World"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/GeographicWorld
 sch:GeographicWorld rdf:type owl:Class ;
-                    rdfs:subClassOf skos:ConceptScheme .
+                    rdfs:subClassOf skos:ConceptScheme ;
+                    skos:prefLabel "Geographic World"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/Greece
 sch:Greece rdf:type owl:Class ;
            rdfs:subClassOf sch:GreekWorld ;
-           skos:example "Athene, Sparte" .
+           skos:example "Athene, Sparte" ;
+           skos:prefLabel "Greece"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/GreekAsia
 sch:GreekAsia rdf:type owl:Class ;
-              rdfs:subClassOf sch:GreekWorld .
+              rdfs:subClassOf sch:GreekWorld ;
+              skos:prefLabel "Greek Asia"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/GreekItaly
 sch:GreekItaly rdf:type owl:Class ;
                rdfs:subClassOf sch:GreekWorld ;
-               skos:example "Naple,Marseille, Nice" .
+               skos:example "Naple,Marseille, Nice" ;
+               skos:prefLabel "Greek Italy"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/GreekMythCharacter
@@ -482,12 +531,14 @@ sch:GreekMythology rdf:type owl:Class ;
 
 ###  http://www.semanticweb.org/mythologies/scheme/GreekSicile
 sch:GreekSicile rdf:type owl:Class ;
-                rdfs:subClassOf sch:GreekWorld .
+                rdfs:subClassOf sch:GreekWorld ;
+                skos:prefLabel "Greek Sicile"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/GreekWorld
 sch:GreekWorld rdf:type owl:Class ;
-               rdfs:subClassOf sch:GeographicWorld .
+               rdfs:subClassOf sch:GeographicWorld ;
+               skos:prefLabel "Greek World"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/Heracleidae
@@ -501,7 +552,8 @@ sch:Heracleidae rdf:type owl:Class ;
 
 ###  http://www.semanticweb.org/mythologies/scheme/IndianMythCharacter
 sch:IndianMythCharacter rdf:type owl:Class ;
-                        rdfs:subClassOf sch:MythCharacter .
+                        rdfs:subClassOf sch:MythCharacter ;
+                        skos:prefLabel "Indian Myth Character"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/LegendOfTroy
@@ -522,12 +574,14 @@ sch:LegendsOfHerakles rdf:type owl:Class ;
 
 ###  http://www.semanticweb.org/mythologies/scheme/MythCharacter
 sch:MythCharacter rdf:type owl:Class ;
-                  rdfs:subClassOf skos:ConceptScheme .
+                  rdfs:subClassOf skos:ConceptScheme ;
+                  skos:prefLabel "Myth Character"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/NordicMythCharacter
 sch:NordicMythCharacter rdf:type owl:Class ;
-                        rdfs:subClassOf sch:MythCharacter .
+                        rdfs:subClassOf sch:MythCharacter ;
+                        skos:prefLabel "Nordic Myth Character"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/Odyssey
@@ -548,35 +602,40 @@ sch:Oracle rdf:type owl:Class ;
 
 ###  http://www.semanticweb.org/mythologies/scheme/OttomanEmpire
 sch:OttomanEmpire rdf:type owl:Class ;
-                  rdfs:subClassOf sch:GeographicWorld .
+                  rdfs:subClassOf sch:GeographicWorld ;
+                  skos:prefLabel "Ottoman Empire"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/PtolemianEgypt
 sch:PtolemianEgypt rdf:type owl:Class ;
                    rdfs:subClassOf sch:EgyptianWorld ;
-                   skos:example "Alexandrie, Alexandre," .
+                   skos:example "Alexandrie, Alexandre," ;
+                   skos:prefLabel "Ptolemian Egypt"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/RomanEgypt
 sch:RomanEgypt rdf:type owl:Class ;
                rdfs:subClassOf sch:EgyptianWorld ;
-               skos:example "Palmyre" .
+               skos:example "Palmyre" ;
+               skos:prefLabel "Roman Egypt"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/RomanEmpire
 sch:RomanEmpire rdf:type owl:Class ;
-                rdfs:subClassOf sch:GeographicWorld .
+                rdfs:subClassOf sch:GeographicWorld ;
+                skos:prefLabel "Roman Empire"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/RomanItaly
 sch:RomanItaly rdf:type owl:Class ;
-               rdfs:subClassOf sch:RomanEmpire .
+               rdfs:subClassOf sch:RomanEmpire ;
+               skos:prefLabel "Roman Italy"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/RomanMythCharacter
 sch:RomanMythCharacter rdf:type owl:Class ;
                        rdfs:subClassOf sch:MythCharacter ;
-                       rdfs:label "Roman Myth Character"@en .
+                       skos:prefLabel "Roman Myth Character"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/RomanMythology
@@ -585,19 +644,21 @@ sch:RomanMythology rdf:type owl:Class ;
                    rdfs:seeAlso <https://www.wikidata.org/wiki/Q122173> ;
                    skos:definition "ensemble des légendes et des mythes de la Rome antique"@fr ,
                                    "traditional stories pertaining to ancient Rome's legendary origins and religious system"@en ;
-                   skos:prefLabel "mythologie romaine"@fr ,
-                                  "Roman mythology" .
+                   skos:prefLabel "Roman mythology"@en ,
+                                  "mythologie romaine"@fr .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/SacredPlace
 sch:SacredPlace rdf:type owl:Class ;
                 rdfs:subClassOf sch:SacredThing ;
-                skos:example "Délos, temple de Dodone (Le parthenon n'est pas un temple sacré)" .
+                skos:example "Délos, temple de Dodone (Le parthenon n'est pas un temple sacré)" ;
+                skos:prefLabel "Sacred Place"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/SacredThing
 sch:SacredThing rdf:type owl:Class ;
-                rdfs:subClassOf skos:ConceptScheme .
+                rdfs:subClassOf skos:ConceptScheme ;
+                skos:prefLabel "Sacred Thing"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/scheme/mythology
@@ -625,41 +686,18 @@ sch:mythologyOfThebes rdf:type owl:Class ;
                                      "mythology of Thebes"@en .
 
 
-###  http://www.semanticweb.org/ontologies/mythologie#continent
-:continent rdf:type owl:Class ;
-           rdfs:subClassOf :Geography ;
-           skos:example "Asie, Europe,afrique" .
-
-
-###  http://www.semanticweb.org/ontologies/mythologie#country
-:country rdf:type owl:Class ;
-         rdfs:subClassOf :Geography .
-
-
-###  http://www.semanticweb.org/ontologies/mythologie#philosophe
-:philosophe rdf:type owl:Class ;
-            rdfs:subClassOf :Author .
-
-
-###  http://www.semanticweb.org/ontologies/mythologie#sea
-:sea rdf:type owl:Class ;
-     rdfs:subClassOf :Geography ;
-     skos:example """mer medterranée
-Ocean atlantique
-Les Néreides vivent en méditerranée""" .
-
-
 ###  http://www.semanticweb.org/ontologies/mythologies#AgriculturalDeities
 :AgriculturalDeities rdf:type owl:Class ;
                      rdfs:subClassOf :NatureDeities ;
                      skos:example "Priapus" ;
-                     skos:prefLabel "Deité agricole"@fr ,
-                                    "Agricultural Deities" .
+                     skos:prefLabel "Agricultural Deities"@en ,
+                                    "Deité agricole"@fr .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Amazon
 :Amazon rdf:type owl:Class ;
-        rdfs:subClassOf :Mortals .
+        rdfs:subClassOf :Mortals ;
+        skos:prefLabel "Amazon"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Attribute
@@ -672,13 +710,15 @@ Les Néreides vivent en méditerranée""" .
 ###  http://www.semanticweb.org/ontologies/mythologies#Author
 :Author rdf:type owl:Class ;
         rdfs:subClassOf skos:Concept ;
-        rdfs:comment "Auteur : Ovide, sophocle, Nietszche" .
+        rdfs:comment "Auteur : Ovide, sophocle, Nietszche" ;
+        skos:prefLabel "Author"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Bird
 :Bird rdf:type owl:Class ;
       rdfs:subClassOf :MythicAnimals ;
-      skos:example "Aigle, Rossignol" .
+      skos:example "Aigle, Rossignol" ;
+      skos:prefLabel "Bird"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Centaur
@@ -712,13 +752,28 @@ Les Néreides vivent en méditerranée""" .
 ###  http://www.semanticweb.org/ontologies/mythologies#City
 :City rdf:type owl:Class ;
       rdfs:subClassOf :Geography ;
-      skos:example "Athene, Thebes" .
+      skos:example "Athene, Thebes" ;
+      skos:prefLabel "City"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Consul
 :Consul rdf:type owl:Class ;
         rdfs:subClassOf :socialTitle ;
-        skos:example "Cicero" .
+        skos:example "Cicero" ;
+        skos:prefLabel "Consul"@en .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Continent
+:Continent rdf:type owl:Class ;
+           rdfs:subClassOf :Geography ;
+           skos:example "Asie, Europe,afrique" ;
+           skos:prefLabel "Continent"@en .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Country
+:Country rdf:type owl:Class ;
+         rdfs:subClassOf :Geography ;
+         skos:prefLabel "Country"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Cyclops
@@ -732,7 +787,8 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#DeifiedMortal
 :DeifiedMortal rdf:type owl:Class ;
-               rdfs:subClassOf :Mortals .
+               rdfs:subClassOf :Mortals ;
+               skos:prefLabel "Deified mortal"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Demon
@@ -746,18 +802,21 @@ Les Néreides vivent en méditerranée""" .
 ###  http://www.semanticweb.org/ontologies/mythologies#Dictateur
 :Dictateur rdf:type owl:Class ;
            rdfs:subClassOf :socialTitle ;
-           skos:example "Pericles" .
+           skos:example "Pericles" ;
+           skos:prefLabel "Dictator"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Dryads
 :Dryads rdf:type owl:Class ;
         rdfs:subClassOf :Nymph ;
-        skos:definition "DRYADES (Dryads) and OREIADES (Oreads) were the nymphs of trees, groves, woodlands and mountain forests. They were the spirits of the oaks and pines, poplar and ash, apple and laurel." .
+        skos:definition "DRYADES (Dryads) and OREIADES (Oreads) were the nymphs of trees, groves, woodlands and mountain forests. They were the spirits of the oaks and pines, poplar and ash, apple and laurel." ;
+        skos:prefLabel "Dryads"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Emperor
 :Emperor rdf:type owl:Class ;
-         rdfs:subClassOf :socialTitle .
+         rdfs:subClassOf :socialTitle ;
+         skos:prefLabel "Emperor"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Epimelides
@@ -783,7 +842,8 @@ Les Néreides vivent en méditerranée""" .
 ###  http://www.semanticweb.org/ontologies/mythologies#Fauns
 :Fauns rdf:type owl:Class ;
        rdfs:subClassOf :RusticDeities ;
-       rdfs:comment "Roman name for Satyrs" .
+       rdfs:comment "Roman name for Satyrs" ;
+       skos:prefLabel "Fauns"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#FertilityDeities
@@ -798,12 +858,14 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Gender
 :Gender rdf:type owl:Class ;
-        rdfs:subClassOf skos:Concept .
+        rdfs:subClassOf skos:Concept ;
+        skos:prefLabel "Gender"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Geography
 :Geography rdf:type owl:Class ;
-           rdfs:subClassOf skos:Concept .
+           rdfs:subClassOf skos:Concept ;
+           skos:prefLabel "Geography"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Giants
@@ -831,17 +893,20 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#GrandPretre
 :GrandPretre rdf:type owl:Class ;
-             rdfs:subClassOf :priest .
+             rdfs:subClassOf :priest ;
+             skos:prefLabel "Grand Priest"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#HealthDeities
 :HealthDeities rdf:type owl:Class ;
-               rdfs:subClassOf :Immortel .
+               rdfs:subClassOf :Immortel ;
+               skos:prefLabel "Health deities"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Heroe
 :Heroe rdf:type owl:Class ;
        rdfs:subClassOf :Mortals ;
+       rdfs:comment "Persée, Achille, Oedipe"@en ;
        skos:prefLabel "Heroe"@en ,
                       "Héros"@fr .
 
@@ -857,29 +922,34 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#History
 :History rdf:type owl:Class ;
-         rdfs:subClassOf :books .
+         rdfs:subClassOf :books ;
+         skos:prefLabel "History"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#HumanNonhumanBeing
 :HumanNonhumanBeing rdf:type owl:Class ;
-                    rdfs:subClassOf skos:Concept .
+                    rdfs:subClassOf skos:Concept ;
+                    skos:prefLabel "Human and non human beeing"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Iapetionids
 :Iapetionids rdf:type owl:Class ;
-             rdfs:subClassOf :Titans .
+             rdfs:subClassOf :Titans ;
+             skos:prefLabel "Iapetonids"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Immortel
 :Immortel rdf:type owl:Class ;
-          rdfs:subClassOf :HumanNonhumanBeing ;
-          skos:prefLabel "Immortal"@en ,
-                         "Immortels"@fr .
+          rdfs:subClassOf :HumanNonhumanBeing .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#InmateOfTartares
 :InmateOfTartares rdf:type owl:Class ;
-                  rdfs:subClassOf :Mortals .
+                  rdfs:subClassOf :HumanNonhumanBeing ;
+                  rdfs:comment """Mortels and Immortals :
+Tantalus, Sisyphus , Ixion , The Danaids. Tityos
+The earliest prisoners of Tartarus were the Cyclopes and Hecatonchires,""" ;
+                  skos:prefLabel "Inmate of Tartares"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Island
@@ -892,85 +962,82 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Khan
 :Khan rdf:type owl:Class ;
-      rdfs:subClassOf :socialTitle .
+      rdfs:subClassOf :socialTitle ;
+      skos:prefLabel "Khan"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#King
 :King rdf:type owl:Class ;
       rdfs:subClassOf :socialTitle ;
-      skos:example "Romulus, Nestor, Cresus" .
+      skos:example "Romulus, Nestor, Cresus" ;
+      skos:prefLabel "King"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#MinorFigure
 :MinorFigure rdf:type owl:Class ;
-             rdfs:subClassOf :Mortals .
+             rdfs:subClassOf :Mortals ;
+             skos:prefLabel "Minor figure"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Monster
 :Monster rdf:type owl:Class ;
          rdfs:subClassOf :MythicAnimals ;
-         skos:example "Gorgone, Meduse, Hydre de Lerne, Chevaux d'Augias, Nessus, Cerbère" .
+         skos:example "Gorgone, Meduse, Hydre de Lerne, Chevaux d'Augias, Nessus, Cerbère" ;
+         skos:prefLabel "Monster"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Mortals
 :Mortals rdf:type owl:Class ;
-         rdfs:subClassOf :HumanNonhumanBeing .
+         rdfs:subClassOf :HumanNonhumanBeing ;
+         skos:prefLabel "Mortals"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Moutain
 :Moutain rdf:type owl:Class ;
          rdfs:subClassOf :Geography ;
-         skos:example "Olympe, Parnasse" .
+         skos:example "Olympe, Parnasse" ;
+         skos:prefLabel "Mountain"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#MythicAnimals
 :MythicAnimals rdf:type owl:Class ;
                rdfs:subClassOf :HumanNonhumanBeing ;
-               rdfs:comment "Pegase Thésée Minautore Centaure Cignes Cheval Taxonomie, toison d'or,dragon,charabde Scylla" .
+               rdfs:comment "Pegase Thésée Minautore Centaure Cignes Cheval Taxonomie, toison d'or,dragon,charabde Scylla" ;
+               skos:prefLabel "Mythic animals"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#MythologicalPlace
 :MythologicalPlace rdf:type owl:Class ;
                    rdfs:subClassOf :Geography ;
-                   skos:example "Hadès, Olympe" .
+                   skos:example "Hadès, Olympe" ;
+                   skos:prefLabel "Mythological places"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Naiades
 :Naiades rdf:type owl:Class ;
-         rdfs:subClassOf :Nymph ;
-         rdfs:seeAlso <https://www.wikidata.org/wiki/Q182037> ;
-         skos:definition "NAIADES (Naiads) were the nymphs of rivers, streams, lakes, marshes, fountains and springs. They were minor goddesses who attended the assemblies of the gods on Mount Olympos."@en ;
-         skos:prefLabel "Naiades"@en ,
-                        "Naiades"@fr .
+         rdfs:subClassOf :Nymph .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#NatureDeities
 :NatureDeities rdf:type owl:Class ;
-               rdfs:subClassOf :Immortel ;
-               rdfs:seeAlso <https://www.wikidata.org/wiki/Q13405593> ;
-               skos:prefLabel "Nature Deities"@en ,
-                              "Divinitésde la nature" .
+               rdfs:subClassOf :Immortel .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Nereids
 :Nereids rdf:type owl:Class ;
-         rdfs:subClassOf :SeaDeities ;
-         rdfs:seeAlso <https://www.wikidata.org/wiki/Q54230> ;
-         skos:definition "THE NEREIDES (Nereids) were fifty sea-nymphe daughters of Nereus the old man of the sea. They were goddesses of the sea's rich bounty and protectors of sailors and fishermen, coming to the aid of those in distress" ;
-         skos:prefLabel "Nereids"@en ,
-                        "Néréides"@fr .
+         rdfs:subClassOf :SeaDeities .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#NotableWoman
 :NotableWoman rdf:type owl:Class ;
               rdfs:subClassOf :mythologicalGreekCharacter ;
-              skos:example "reine de Palmyre, Iphigenie,Semele" .
+              skos:example "reine de Palmyre, Iphigenie,Semele" ;
+              skos:prefLabel "Notable women"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Nymph
 :Nymph rdf:type owl:Class ;
-       rdfs:subClassOf :OtherDeities ;
-       skos:definition "NYMPHAI (Nymphs) were female spirits of the natural world-minor goddesses of the forests, rivers, springs, meadows, mountains and seas."@en .
+       rdfs:subClassOf :OtherDeities .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Oceanid
@@ -980,39 +1047,27 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Olympian
 :Olympian rdf:type owl:Class ;
-          rdfs:subClassOf :Immortel ;
-          rdfs:seeAlso <https://www.wikidata.org/wiki/Q101609> ;
-          skos:definition "ensemble de 12 divinités majeures du panthéon grec. Voir 13 si l'on rajoute Dionysos."@fr ,
-                          "major deities of the Greek pantheon"@en ;
-          skos:prefLabel "Dieux de l'Olympe"@fr ,
-                         "Olympian"@en .
+          rdfs:subClassOf :Immortel .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#OlympianGod
 :OlympianGod rdf:type owl:Class ;
-             rdfs:subClassOf :Olympian ;
-             rdfs:seeAlso <https://www.wikidata.org/wiki/Q113103481> ;
-             skos:prefLabel "Olympian god"@en ,
-                            "divinité olympienne"@fr .
+             rdfs:subClassOf :Olympian .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#OlympianGoddess
 :OlympianGoddess rdf:type owl:Class ;
-                 rdfs:subClassOf :Olympian ;
-                 skos:prefLabel "Olympian goddess"@en ,
-                                "les 6 déesses de l'Olympe" .
+                 rdfs:subClassOf :Olympian .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Oreads
 :Oreads rdf:type owl:Class ;
-        rdfs:subClassOf :Nymph ;
-        skos:definition "DRYADES (Dryads) and OREIADES (Oreads) were the nymphs of trees, groves, woodlands and mountain forests. They were the spirits of the oaks and pines, poplar and ash, apple and laurel." .
+        rdfs:subClassOf :Nymph .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#OtherDeities
 :OtherDeities rdf:type owl:Class ;
-              rdfs:subClassOf :Immortel ;
-              skos:prefLabel "Other Deities" .
+              rdfs:subClassOf :Immortel .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#OtherTitans
@@ -1030,12 +1085,14 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Pharaon
 :Pharaon rdf:type owl:Class ;
-         rdfs:subClassOf :socialTitle .
+         rdfs:subClassOf :socialTitle ;
+         skos:prefLabel "Pharaon"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Plant
 :Plant rdf:type owl:Class ;
-       rdfs:subClassOf skos:Concept .
+       rdfs:subClassOf skos:Concept ;
+       skos:prefLabel "Plant"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Pleiad
@@ -1047,18 +1104,14 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#PrimordialDeities
 :PrimordialDeities rdf:type owl:Class ;
-                   rdfs:subClassOf :Immortel ;
-                   rdfs:seeAlso <https://www.wikidata.org/wiki/Q878099> ;
-                   skos:definition "first generation of deities in Greek mythology"@en ,
-                                   "première génération d'entités dans la mythologie grecque"@fr ;
-                   skos:prefLabel "Greek primordial deity"@en ,
-                                  "divinité grecque primordiale"@fr .
+                   rdfs:subClassOf :Immortel .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Quadriped
 :Quadriped rdf:type owl:Class ;
            rdfs:subClassOf :MythicAnimals ;
-           skos:example "Horse, Centaure, Cow, Bull, Minautore" .
+           skos:example "Horse, Centaure, Cow, Bull, Minautore" ;
+           skos:prefLabel "Quadriped"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Region
@@ -1071,7 +1124,8 @@ Les Néreides vivent en méditerranée""" .
 ###  http://www.semanticweb.org/ontologies/mythologies#Reptil
 :Reptil rdf:type owl:Class ;
         rdfs:subClassOf :MythicAnimals ;
-        skos:example "serpent, dragon," .
+        skos:example "serpent, dragon," ;
+        skos:prefLabel "Reptil"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#River
@@ -1083,12 +1137,7 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#RomanGod
 :RomanGod rdf:type owl:Class ;
-          rdfs:subClassOf :Immortel ;
-          rdfs:seeAlso <https://www.wikidata.org/wiki/Q11688446> ;
-          skos:definition "ensemble de divinités majeures du panthéon romain"@fr ,
-                          "gods and goddesses of ancient Roman religion"@en ;
-          skos:prefLabel "Dieux romains"@fr ,
-                         "Roman gods"@en .
+          rdfs:subClassOf :Immortel .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#RusticDeities
@@ -1096,22 +1145,23 @@ Les Néreides vivent en méditerranée""" .
                rdfs:subClassOf :NatureDeities .
 
 
+###  http://www.semanticweb.org/ontologies/mythologies#SacredPrecinct
+:SacredPrecinct rdf:type owl:Class ;
+                rdfs:subClassOf :Geography ;
+                skos:example "Delphi" ;
+                skos:prefLabel "Sacred precinct"@en ,
+                               "site sacré"@fr .
+
+
 ###  http://www.semanticweb.org/ontologies/mythologies#Satrape
 :Satrape rdf:type owl:Class ;
-         rdfs:subClassOf :socialTitle .
+         rdfs:subClassOf :socialTitle ;
+         skos:prefLabel "Satrape"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Satyrs
 :Satyrs rdf:type owl:Class ;
-        rdfs:subClassOf :RusticDeities ;
-        rdfs:comment "Roman name : Fauns" ;
-        rdfs:seeAlso <https://www.theoi.com/Georgikos/Satyroi.html> ,
-                     <https://www.wikidata.org/wiki/Q163709> ;
-        skos:altLabel "Satyroi"@en ;
-        skos:definition "THE SATYROI (Satyrs) were rustic fertility spirits of the countryside and wilds. They consorted with the Nymphai (Nymphs) and were companions of the gods Dionysos, Hermes, Hephaistos, Pan, Rhea-Kybele and Gaia." ;
-        skos:example "SEILENOS (Silenus), PAN (not immortal ...)" ;
-        skos:prefLabel "Satyres"@fr ,
-                       "Satyrs"@en .
+        rdfs:subClassOf :RusticDeities .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#SeaDeities
@@ -1129,55 +1179,43 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#SkyDeities
 :SkyDeities rdf:type owl:Class ;
-            rdfs:subClassOf :Immortel ;
-            rdfs:seeAlso <https://www.wikidata.org/wiki/Q6639573> ;
-            skos:prefLabel "Sky Deities"@en ,
-                           "déité céleste"@fr .
+            rdfs:subClassOf :Immortel .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Symbol
 :Symbol rdf:type owl:Class ;
         rdfs:subClassOf skos:Concept ;
-        skos:example "Lyre, Bow for Apollo" .
+        skos:example "Lyre, Bow for Apollo" ;
+        skos:prefLabel "symbol"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Temple
 :Temple rdf:type owl:Class ;
         rdfs:subClassOf skos:Concept ;
-        rdfs:comment "temples : Artemis a Ephese, Dodone, capitole, Parthenon"@fr .
+        rdfs:comment "temples : Artemis a Ephese, Dodone, capitole, Parthenon"@fr ;
+        skos:prefLabel "Temple"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Titanides
 :Titanides rdf:type owl:Class ;
-           rdfs:subClassOf :Titans ;
-           skos:definition "female Titans" ;
-           skos:prefLabel "Titanides"@en ,
-                          "Titanides"@fr .
+           rdfs:subClassOf :Titans .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Titans
 :Titans rdf:type owl:Class ;
-        rdfs:subClassOf :Immortel ;
-        rdfs:seeAlso <https://www.wikidata.org/wiki/Q45713> ;
-        skos:definition "divinités primordiales géantes, enfants d'Ouranos et de Gaïa, ayant précédé les Cronides et les dieux de l'Olympe"@fr ,
-                        "members of the second order of divine beings in Greek mythology"@en ;
-        skos:prefLabel "Titan"@en ,
-                       "Titan"@fr .
+        rdfs:subClassOf :Immortel .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Tyran
 :Tyran rdf:type owl:Class ;
        rdfs:subClassOf :socialTitle ;
-       skos:example "Sicile ..?" .
+       skos:example "Sicile ..?" ;
+       skos:prefLabel "Tyran"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Uranids
 :Uranids rdf:type owl:Class ;
-         rdfs:subClassOf :Titans ;
-         skos:definition "The 6 children of Uranus and Gaia. Also called Titanes" ;
-         skos:example "Cronus, Coeus, Crius, Hyperion, Iapetus, Oceanus" ;
-         skos:prefLabel "Uranides"@fr ,
-                        "Uranids"@en .
+         rdfs:subClassOf :Titans .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Warrior
@@ -1190,32 +1228,38 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#books
 :books rdf:type owl:Class ;
-       rdfs:subClassOf skos:Concept .
+       rdfs:subClassOf skos:Concept ;
+       skos:prefLabel "Books"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#comedie
 :comedie rdf:type owl:Class ;
-         rdfs:subClassOf :books .
+         rdfs:subClassOf :books ;
+         skos:prefLabel "Comedie"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#comique
 :comique rdf:type owl:Class ;
-         rdfs:subClassOf :Author .
+         rdfs:subClassOf :Author ;
+         skos:prefLabel "Comique"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#gender
 :gender rdf:type owl:Class ;
-        rdfs:subClassOf skos:OrderedCollection .
+        rdfs:subClassOf skos:OrderedCollection ;
+        skos:prefLabel "Gender"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#historien
 :historien rdf:type owl:Class ;
-           rdfs:subClassOf :Author .
+           rdfs:subClassOf :Author ;
+           skos:prefLabel "Historien"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#medicinalPlant
 :medicinalPlant rdf:type owl:Class ;
-                rdfs:subClassOf :Plant .
+                rdfs:subClassOf :Plant ;
+                skos:prefLabel "medicinal plant"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#mythologicalGreekCharacter
@@ -1226,48 +1270,56 @@ Les Néreides vivent en méditerranée""" .
                                            "personnage de la mythologie grecque"@fr .
 
 
+###  http://www.semanticweb.org/ontologies/mythologies#philosophe
+:philosophe rdf:type owl:Class ;
+            rdfs:subClassOf :Author ;
+            skos:prefLabel "Philosoph"@en .
+
+
 ###  http://www.semanticweb.org/ontologies/mythologies#philosophy
 :philosophy rdf:type owl:Class ;
-            rdfs:subClassOf :books .
+            rdfs:subClassOf :books ;
+            skos:prefLabel "Philosophy"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#priest
 :priest rdf:type owl:Class ;
         rdfs:subClassOf :socialTitle ;
-        skos:example "Plutarque" .
+        skos:example "Plutarque" ;
+        skos:prefLabel "Priest"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#protogenos
 :protogenos rdf:type owl:Class ;
-            rdfs:subClassOf :Immortel ;
-            skos:definition "primoridal elemental deities (protogenos) born at the dawn of creation."@en ;
-            skos:example "Gaiea, Ouranos"@en ;
-            skos:prefLabel "protogenos"@en .
+            rdfs:subClassOf :Immortel .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#roman
 :roman rdf:type owl:Class ;
-       rdfs:subClassOf :books .
+       rdfs:subClassOf :books ;
+       skos:prefLabel "Roman (litterature)"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#sacredPlant
 :sacredPlant rdf:type owl:Class ;
              rdfs:subClassOf :Plant ;
-             skos:example "Gui (druides)" .
-
-
-###  http://www.semanticweb.org/ontologies/mythologies#sacredPrecinct
-:sacredPrecinct rdf:type owl:Class ;
-                rdfs:subClassOf :Geography ;
-                skos:example "Delphi" ;
-                skos:prefLabel "sacred precinct"@en ,
-                               "site sacré"@fr .
+             skos:example "Gui (druides)" ;
+             skos:prefLabel "sacred plant"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#sacredTree
 :sacredTree rdf:type owl:Class ;
             rdfs:subClassOf :Plant ;
-            skos:example "Olivier, Laurier"@fr .
+            skos:example "Olivier, Laurier"@fr ;
+            skos:prefLabel "sacred tree"@en .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#sea
+:sea rdf:type owl:Class ;
+     rdfs:subClassOf :Geography ;
+     skos:example """mer medterranée, Ocean atlantique
+Les Néreides vivent en méditerranée""" ;
+     skos:prefLabel "Sea"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#semiGod
@@ -1282,20 +1334,254 @@ Les Néreides vivent en méditerranée""" .
 
 ###  http://www.semanticweb.org/ontologies/mythologies#socialTitle
 :socialTitle rdf:type owl:Class ;
-             rdfs:subClassOf :Mortals .
+             rdfs:subClassOf skos:Concept ;
+             skos:prefLabel "Social title"@en .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#tragedian
 :tragedian rdf:type owl:Class ;
-           rdfs:subClassOf :Author .
+           rdfs:subClassOf :Author ;
+           skos:prefLabel "Tragedian"@en .
 
 
-###  http://www.semanticweb.org/ontologies/mythologies#tragedy
-:tragedy rdf:type owl:Class ;
-         rdfs:subClassOf :Author ,
-                         :books ;
-         skos:prefLabel "Tragedy"@en ,
-                        "Tragédien"@fr .
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/ontologies/mythologies#Immortel
+:Immortel rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Naiades
+:Naiades rdf:type owl:NamedIndividual ;
+         skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#NatureDeities
+:NatureDeities rdf:type owl:NamedIndividual ;
+               skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Nereids
+:Nereids rdf:type owl:NamedIndividual ;
+         skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Nymph
+:Nymph rdf:type owl:NamedIndividual ;
+       skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Oceanid
+:Oceanid rdf:type owl:NamedIndividual ;
+         skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Olympian
+:Olympian rdf:type owl:NamedIndividual ;
+          skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#OlympianGod
+:OlympianGod rdf:type owl:NamedIndividual ;
+             skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#OlympianGoddess
+:OlympianGoddess rdf:type owl:NamedIndividual ;
+                 skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Oreads
+:Oreads rdf:type owl:NamedIndividual ;
+        skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#OtherDeities
+:OtherDeities rdf:type owl:NamedIndividual ;
+              skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#OtherTitans
+:OtherTitans rdf:type owl:NamedIndividual ;
+             skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#PrimordialDeities
+:PrimordialDeities rdf:type owl:NamedIndividual ;
+                   skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#RomanGod
+:RomanGod rdf:type owl:NamedIndividual ;
+          skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#RusticDeities
+:RusticDeities rdf:type owl:NamedIndividual ;
+               skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Satyrs
+:Satyrs rdf:type owl:NamedIndividual ;
+        skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#SeaDeities
+:SeaDeities rdf:type owl:NamedIndividual ;
+            skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#SkyDeities
+:SkyDeities rdf:type owl:NamedIndividual ;
+            skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Titanides
+:Titanides rdf:type owl:NamedIndividual ;
+           skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Titans
+:Titans rdf:type owl:NamedIndividual ;
+        skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#Uranids
+:Uranids rdf:type owl:NamedIndividual ;
+         skos:broader :Immortel .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#protogenos
+:protogenos rdf:type owl:NamedIndividual ;
+            skos:broader :Immortel .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+:Immortel skos:prefLabel "Immortal"@en ,
+                         "Immortels"@fr .
+
+
+:Naiades rdfs:seeAlso <https://www.wikidata.org/wiki/Q182037> ;
+         skos:definition "NAIADES (Naiads) were the nymphs of rivers, streams, lakes, marshes, fountains and springs. They were minor goddesses who attended the assemblies of the gods on Mount Olympos."@en ;
+         skos:prefLabel "Naiades"@en ,
+                        "Naiades"@fr .
+
+
+:NatureDeities rdfs:seeAlso <https://www.wikidata.org/wiki/Q13405593> ;
+               skos:prefLabel "Nature Deities"@en ,
+                              "Divinitésde la nature" .
+
+
+:Nereids rdfs:seeAlso <https://www.wikidata.org/wiki/Q54230> ;
+         skos:definition "THE NEREIDES (Nereids) were fifty sea-nymphe daughters of Nereus the old man of the sea. They were goddesses of the sea's rich bounty and protectors of sailors and fishermen, coming to the aid of those in distress" ;
+         skos:prefLabel "Nereids"@en ,
+                        "Nerieds"@en ,
+                        "Néréides"@fr .
+
+
+:Nymph skos:definition "NYMPHAI (Nymphs) were female spirits of the natural world-minor goddesses of the forests, rivers, springs, meadows, mountains and seas."@en ;
+       skos:prefLabel "Nymph"@en ,
+                      "Nymphs"@en .
+
+
+:Oceanid skos:prefLabel "Oceanid"@en ,
+                        "Oceanids"@en .
+
+
+:Olympian rdfs:seeAlso <https://www.wikidata.org/wiki/Q101609> ;
+          skos:definition "ensemble de 12 divinités majeures du panthéon grec. Voir 13 si l'on rajoute Dionysos."@fr ,
+                          "major deities of the Greek pantheon"@en ;
+          skos:prefLabel "Dieux de l'Olympe"@fr ,
+                         "Olympian"@en .
+
+
+:OlympianGod rdfs:seeAlso <https://www.wikidata.org/wiki/Q113103481> ;
+             skos:prefLabel "Olympian God"@en ,
+                            "Olympian god"@en ,
+                            "divinité olympienne"@fr .
+
+
+:OlympianGoddess skos:prefLabel "Olympian Goddess"@en ,
+                                "Olympian goddess"@en ,
+                                "les 6 déesses de l'Olympe" .
+
+
+:Oreads skos:definition "DRYADES (Dryads) and OREIADES (Oreads) were the nymphs of trees, groves, woodlands and mountain forests. They were the spirits of the oaks and pines, poplar and ash, apple and laurel." ;
+        skos:prefLabel "Oreads"@en .
+
+
+:OtherDeities skos:prefLabel "Other Deities"@en .
+
+
+:OtherTitans skos:prefLabel "Other Titans"@en .
+
+
+:PrimordialDeities rdfs:seeAlso <https://www.wikidata.org/wiki/Q878099> ;
+                   skos:definition "first generation of deities in Greek mythology"@en ,
+                                   "première génération d'entités dans la mythologie grecque"@fr ;
+                   skos:prefLabel "Greek primordial deity"@en ,
+                                  "Primordial Deities"@en ,
+                                  "divinité grecque primordiale"@fr .
+
+
+:RomanGod rdfs:seeAlso <https://www.wikidata.org/wiki/Q11688446> ;
+          skos:definition "ensemble de divinités majeures du panthéon romain"@fr ,
+                          "gods and goddesses of ancient Roman religion"@en ;
+          skos:prefLabel "Dieux romains"@fr ,
+                         "Roman God"@en ,
+                         "Roman gods"@en .
+
+
+:RusticDeities skos:prefLabel "Rustic Deities"@en ,
+                              "Rustic deities"@en .
+
+
+:Satyrs rdfs:comment "Roman name : Fauns" ;
+        rdfs:seeAlso <https://www.theoi.com/Georgikos/Satyroi.html> ,
+                     <https://www.wikidata.org/wiki/Q163709> ;
+        skos:altLabel "Satyroi"@en ;
+        skos:definition "THE SATYROI (Satyrs) were rustic fertility spirits of the countryside and wilds. They consorted with the Nymphai (Nymphs) and were companions of the gods Dionysos, Hermes, Hephaistos, Pan, Rhea-Kybele and Gaia." ;
+        skos:example "SEILENOS (Silenus), PAN (not immortal ...)" ;
+        skos:prefLabel "Satyres"@fr ,
+                       "Satyrs"@en .
+
+
+:SeaDeities skos:prefLabel "Sea Deities"@en ,
+                           "Sea deities"@en .
+
+
+:SkyDeities rdfs:seeAlso <https://www.wikidata.org/wiki/Q6639573> ;
+            skos:prefLabel "Sky Deities"@en ,
+                           "déité céleste"@fr .
+
+
+:Titanides skos:definition "female Titans" ;
+           skos:prefLabel "Titanides"@en ,
+                          "Titanides"@fr .
+
+
+:Titans rdfs:seeAlso <https://www.wikidata.org/wiki/Q45713> ;
+        skos:definition "divinités primordiales géantes, enfants d'Ouranos et de Gaïa, ayant précédé les Cronides et les dieux de l'Olympe"@fr ,
+                        "members of the second order of divine beings in Greek mythology"@en ;
+        skos:prefLabel "Titan"@en ,
+                       "Titan"@fr ,
+                       "Titans"@en .
+
+
+:Uranids skos:definition "The 6 children of Uranus and Gaia. Also called Titanes" ;
+         skos:example "Cronus, Coeus, Crius, Hyperion, Iapetus, Oceanus" ;
+         skos:prefLabel "Uranides"@fr ,
+                        "Uranids"@en .
+
+
+:protogenos skos:definition "primoridal elemental deities (protogenos) born at the dawn of creation."@en ;
+            skos:example "Gaiea, Ouranos"@en ;
+            skos:prefLabel "Protogenos"@en ,
+                           "protogenos"@en .
 
 
 ###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
