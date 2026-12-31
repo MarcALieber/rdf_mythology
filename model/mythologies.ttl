@@ -24,8 +24,8 @@
 <http://www.semanticweb.org/ontologies/mythologie> rdf:type owl:Ontology ;
                                                     owl:imports <http://www.w3.org/2004/02/skos/core> ;
                                                     rdfs:comment "Mythologie grecque et romaine"@fr ;
-                                                    owl:versionInfo 2.02 ;
-                                                    skos:changeNote "23-01-2026 version 2.01 Draft; work in progress" .
+                                                    owl:versionInfo 2.03 ;
+                                                    skos:changeNote "31-12-2026 version 2.03 Draft; work in progress" .
 
 #################################################################
 #    Object Properties
@@ -41,11 +41,29 @@ p:BornIn rdf:type owl:ObjectProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#becomes
 p:becomes rdf:type owl:ObjectProperty ;
-          rdfs:subPropertyOf p:event .
+          rdfs:subPropertyOf p:eventRelation ;
+          skos:prefLabel "becomes"@en .
 
 
-###  http://www.semanticweb.org/mythologies/property#event
-p:event rdf:type owl:ObjectProperty .
+###  http://www.semanticweb.org/mythologies/property#eventActor
+p:eventActor rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf p:eventRelation ;
+             rdfs:domain :event ;
+             rdfs:range :HumanNonhumanBeing ;
+             skos:prefLabel "Event Actor"@en .
+
+
+###  http://www.semanticweb.org/mythologies/property#eventLocation
+p:eventLocation rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf p:eventRelation ;
+                rdfs:domain :event ;
+                rdfs:range :Geography ;
+                skos:prefLabel "Event Location"@en .
+
+
+###  http://www.semanticweb.org/mythologies/property#eventRelation
+p:eventRelation rdf:type owl:ObjectProperty ;
+                rdfs:domain :event .
 
 
 ###  http://www.semanticweb.org/mythologies/property#hasChild
@@ -329,9 +347,10 @@ p:sacredPlant rdf:type owl:ObjectProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#transformedInto
 p:transformedInto rdf:type owl:ObjectProperty ;
-                  rdfs:subPropertyOf p:event ;
+                  rdfs:subPropertyOf p:eventRelation ;
                   rdfs:domain :HumanNonhumanBeing ;
-                  rdfs:range :HumanNonhumanBeing .
+                  rdfs:range :HumanNonhumanBeing ;
+                  skos:prefLabel "Transformed into"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/property#unmarriedPartner
@@ -360,15 +379,26 @@ p:writtenBy rdf:type owl:ObjectProperty ;
 #    Data properties
 #################################################################
 
+###  http://www.semanticweb.org/mythologies/property#eventTimestamp
+p:eventTimestamp rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :event ;
+                 rdfs:range xsd:string ;
+                 skos:prefLabel "event Timestamp"@en .
+
+
 ###  http://www.semanticweb.org/mythologies/property#godOf
 p:godOf rdf:type owl:DatatypeProperty ;
-        rdfs:subPropertyOf owl:topDataProperty .
+        rdfs:subPropertyOf owl:topDataProperty ;
+        rdfs:domain :Immortel ;
+        rdfs:range xsd:string ;
+        skos:prefLabel "is god of"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/property#greekName
 p:greekName rdf:type owl:DatatypeProperty ;
             rdfs:domain :HumanNonhumanBeing ;
-            rdfs:range xsd:string .
+            rdfs:range xsd:string ;
+            skos:prefLabel "Greek Name"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/property#hasDBPediaSource
@@ -384,7 +414,8 @@ p:hasOtherSource rdf:type owl:DatatypeProperty ;
 ###  http://www.semanticweb.org/mythologies/property#hasSource
 p:hasSource rdf:type owl:DatatypeProperty ;
             rdfs:domain skos:Concept ;
-            rdfs:range xsd:anyURI .
+            rdfs:range xsd:anyURI ;
+            skos:prefLabel "has source"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/property#hasTheoiSource
@@ -406,7 +437,8 @@ p:image rdf:type owl:DatatypeProperty ;
 p:nativeTerm rdf:type owl:DatatypeProperty ;
              rdfs:subPropertyOf owl:topDataProperty ;
              rdfs:range xsd:string ;
-             rdfs:comment "name in greek or Latin" .
+             rdfs:comment "name in greek or Latin" ;
+             skos:prefLabel "native term"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/property#regular
@@ -418,7 +450,8 @@ p:regular rdf:type owl:DatatypeProperty ;
 
 ###  http://www.semanticweb.org/mythologies/property#symbol
 p:symbol rdf:type owl:DatatypeProperty ;
-         rdfs:label "symbol" .
+         rdfs:label "symbol"@en ;
+         skos:prefLabel "Symbol"@en .
 
 
 ###  http://www.semanticweb.org/mythologies/property#thumbnail
@@ -929,7 +962,8 @@ sch:mythologyOfThebes rdf:type owl:Class ;
 ###  http://www.semanticweb.org/ontologies/mythologies#HumanNonhumanBeing
 :HumanNonhumanBeing rdf:type owl:Class ;
                     rdfs:subClassOf skos:Concept ;
-                    skos:prefLabel "Human and non human beeing"@en .
+                    skos:prefLabel "Human and non human beeing"@en ,
+                                   "être humain ou non humain"@fr .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#Iapetionids
@@ -1242,6 +1276,15 @@ The earliest prisoners of Tartarus were the Cyclopes and Hecatonchires,""" ;
 :comique rdf:type owl:Class ;
          rdfs:subClassOf :Author ;
          skos:prefLabel "Comique"@en .
+
+
+###  http://www.semanticweb.org/ontologies/mythologies#event
+:event rdf:type owl:Class ;
+       rdfs:subClassOf skos:Concept ;
+       rdfs:comment "any type of historical or mythologycal event"@en ;
+       skos:example "prise de constantinople, victoire de salamine, prise de Troie, combat des centaures" ;
+       skos:prefLabel "Event"@en ,
+                      "évènement"@fr .
 
 
 ###  http://www.semanticweb.org/ontologies/mythologies#gender
